@@ -6,7 +6,20 @@ import { TopComponent } from './top.component';
   selector: 'app-root',
   template: `
     <div class="h-screen bg-gray-500">
-      @if (topLoaded()) {
+
+      @defer(on interaction(apptop)){
+        <app-top />
+      }@placeholder {
+        <app-placeholder />
+        <button
+          class="rounded-sm border border-blue-500 bg-blue-300 p-2"
+          #apptop
+        >
+          Load Top
+        </button>
+      }
+
+      <!-- @if (topLoaded()) {
         <app-top />
       } @else {
         <app-placeholder />
@@ -15,7 +28,7 @@ import { TopComponent } from './top.component';
           (click)="topLoaded.set(true)">
           Load Top
         </button>
-      }
+      } -->
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
