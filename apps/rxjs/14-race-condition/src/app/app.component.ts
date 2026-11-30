@@ -5,9 +5,10 @@ import {
   OnInit,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { take } from 'rxjs';
+import { catchError, of, take } from 'rxjs';
 import { TopicModalComponent } from './topic-dialog.component';
 import { TopicService, TopicType } from './topic.service';
+
 
 @Component({
   selector: 'app-root',
@@ -20,20 +21,35 @@ export class AppComponent implements OnInit {
   title = 'rxjs-race-condition';
   dialog = inject(MatDialog);
   topicService = inject(TopicService);
-  topics: TopicType[] = [];
+  // topics: TopicType[] = [];
 
   ngOnInit(): void {
-    this.topicService
-      .fakeGetHttpTopic()
-      .pipe(take(1))
-      .subscribe((topics) => (this.topics = topics));
+    // this.topicService
+    //   .fakeGetHttpTopic()
+    //   .pipe(take(1))
+    //   .subscribe((topics) => (this.topics = topics));
   }
 
   openTopicModal() {
-    this.dialog.open(TopicModalComponent, {
-      data: {
-        topics: this.topics,
-      },
-    });
+
+    this.topicService
+    .fakeGetHttpTopic()
+    .pipe(
+      take(1),
+      catchError((error)=>{
+        console.log(`Error: ${error}`)
+        return of([])
+      })
+    )
+    .subscribe({
+      next:(topics:TopicType[])=>{
+        this.dialog.open(TopicModalComponent, {
+          data: {
+            topics:topics,
+          },
+        });
+      }
+    })
+    
   }
 }
