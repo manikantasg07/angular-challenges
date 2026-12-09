@@ -1,10 +1,11 @@
 import { TOKEN } from '@angular-challenges/module-to-standalone/core/providers';
 import { AuthorizationService } from '@angular-challenges/module-to-standalone/core/service';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
-  selector: 'lib-home',
-  template: `
+    selector: 'lib-home',
+    template: `
     Home component
 
     <section class="flex items-center gap-5">
@@ -20,8 +21,8 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
     <section>LoadedToken {{ token }}</section>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [AsyncPipe],
 })
 export class HomeComponent {
   public authorizeService = inject(AuthorizationService);

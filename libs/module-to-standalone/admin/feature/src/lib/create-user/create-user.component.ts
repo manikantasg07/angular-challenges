@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'lib-create-user',
-  template: `
+    selector: 'lib-create-user',
+    template: `
     Create User Form
 
     <button
@@ -12,15 +12,15 @@ import { RouterModule } from '@angular/router';
       Back
     </button>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink],
 })
 export class CreateUserComponent {}
 
 @NgModule({
-  imports: [
-    RouterModule.forChild([{ path: '', component: CreateUserComponent }]),
-  ],
-  declarations: [CreateUserComponent],
+    imports: [
+        RouterModule.forChild([{ path: '', component: CreateUserComponent }]),
+        CreateUserComponent,
+    ],
 })
 export class CreateUserModule {}

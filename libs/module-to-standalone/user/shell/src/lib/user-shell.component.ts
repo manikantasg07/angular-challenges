@@ -1,9 +1,10 @@
 import { TOKEN } from '@angular-challenges/module-to-standalone/core/providers';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'lib-user-shell',
-  template: `
+    selector: 'lib-user-shell',
+    template: `
     -- User Panel --
     <div class="flex items-center gap-2">
       <button
@@ -24,11 +25,11 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
       {{ token }}
     </section>
   `,
-  host: {
-    class: 'flex flex-col p-4 gap-3 border border-blue',
-  },
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+    host: {
+        class: 'flex flex-col p-4 gap-3 border border-blue',
+    },
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink, RouterOutlet],
 })
 export class UserShellComponent {
   public token = inject(TOKEN);

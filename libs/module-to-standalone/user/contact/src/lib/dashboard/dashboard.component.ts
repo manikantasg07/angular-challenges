@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'lib-contact-dashboard',
-  template: `
+    selector: 'lib-contact-dashboard',
+    template: `
     Contact Dashboard
 
     <button
@@ -12,15 +12,15 @@ import { RouterModule } from '@angular/router';
       Create contact
     </button>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterLink],
 })
 export class ContactDashboardComponent {}
 
 @NgModule({
-  imports: [
-    RouterModule.forChild([{ path: '', component: ContactDashboardComponent }]),
-  ],
-  declarations: [ContactDashboardComponent],
+    imports: [
+        RouterModule.forChild([{ path: '', component: ContactDashboardComponent }]),
+        ContactDashboardComponent,
+    ],
 })
 export class ContactDashboardModule {}

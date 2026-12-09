@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'lib-home',
-  template: `
+    selector: 'lib-home',
+    template: `
     Forbidden component
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+    changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ForbiddenComponent {}
